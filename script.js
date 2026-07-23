@@ -6,8 +6,7 @@ const questions = [
   "最后确认一次：你最爱的人是我，对不对？",
 ];
 
-const acceptedName = "艾宇";
-const acceptedLover = "高曼郡";
+const acceptedNames = ["艾宇", "高曼郡"];
 
 let step = 0;
 let isChanging = false;
@@ -16,9 +15,12 @@ const loginShell = document.getElementById("login-shell");
 const loginForm = document.getElementById("login-form");
 const yourNameInput = document.getElementById("your-name");
 const loverNameInput = document.getElementById("lover-name");
-const revealButton = document.getElementById("reveal-button");
 const loginError = document.getElementById("login-error");
+const memoryShell = document.getElementById("memory-shell");
+const memoryGreeting = document.getElementById("memory-greeting");
+const openLetterButton = document.getElementById("open-letter");
 const letterShell = document.getElementById("letter-shell");
+const letterRecipient = document.getElementById("letter-recipient");
 const paper = document.getElementById("letter-paper");
 const content = document.getElementById("letter-content");
 const progressCount = document.getElementById("progress-count");
@@ -35,13 +37,26 @@ function showLoginError(message) {
   window.requestAnimationFrame(() => loginForm.classList.add("has-error"));
 }
 
-function enterLetter() {
+function enterMemory(name, lover) {
   loginError.textContent = "";
   loginForm.classList.remove("has-error");
   loginShell.classList.add("is-opening");
+  memoryGreeting.textContent = `欢迎回来，${name}`;
+  letterRecipient.textContent = lover;
 
   window.setTimeout(() => {
     loginShell.hidden = true;
+    memoryShell.hidden = false;
+    memoryShell.classList.add("is-revealed");
+    openLetterButton.focus();
+  }, 420);
+}
+
+function enterLetter() {
+  memoryShell.classList.add("is-opening");
+
+  window.setTimeout(() => {
+    memoryShell.hidden = true;
     letterShell.hidden = false;
     letterShell.classList.add("is-revealed");
     renderQuestion();
@@ -54,9 +69,18 @@ function verifyNames(event) {
 
   const name = normalizeName(yourNameInput.value);
   const lover = normalizeName(loverNameInput.value);
+  const nameIsKnown = acceptedNames.includes(name);
+  const loverIsKnown = acceptedNames.includes(lover);
+  const isValidPair = nameIsKnown && loverIsKnown && name !== lover;
 
-  yourNameInput.setAttribute("aria-invalid", String(name !== acceptedName));
-  loverNameInput.setAttribute("aria-invalid", String(lover !== acceptedLover));
+  yourNameInput.setAttribute(
+    "aria-invalid",
+    String(!nameIsKnown || (name === lover && Boolean(name))),
+  );
+  loverNameInput.setAttribute(
+    "aria-invalid",
+    String(!loverIsKnown || (name === lover && Boolean(lover))),
+  );
 
   if (!name || !lover) {
     showLoginError("要把两个名字都写完整，信封才会打开哦。");
@@ -64,26 +88,14 @@ function verifyNames(event) {
     return;
   }
 
-  if (name !== acceptedName || lover !== acceptedLover) {
-    showLoginError("名字或专属暗号不对，再认真想想我们是谁。");
+  if (!isValidPair) {
+    showLoginError("要输入艾宇和高曼郡两个人的名字，顺序可以互换哦。");
     return;
   }
 
   yourNameInput.setAttribute("aria-invalid", "false");
   loverNameInput.setAttribute("aria-invalid", "false");
-  enterLetter();
-}
-
-function toggleLoverName() {
-  const shouldReveal = loverNameInput.type === "password";
-  loverNameInput.type = shouldReveal ? "text" : "password";
-  revealButton.textContent = shouldReveal ? "藏" : "看";
-  revealButton.setAttribute("aria-pressed", String(shouldReveal));
-  revealButton.setAttribute(
-    "aria-label",
-    shouldReveal ? "隐藏恋人的名字" : "显示恋人的名字",
-  );
-  loverNameInput.focus();
+  enterMemory(name, lover);
 }
 
 function renderQuestion() {
@@ -170,7 +182,7 @@ function closeLetter() {
 }
 
 loginForm.addEventListener("submit", verifyNames);
-revealButton.addEventListener("click", toggleLoverName);
+openLetterButton.addEventListener("click", enterLetter);
 
 [yourNameInput, loverNameInput].forEach((input) => {
   input.addEventListener("input", () => {

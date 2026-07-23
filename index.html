@@ -31,7 +31,7 @@
           <p class="eyebrow login-eyebrow">A LETTER SEALED WITH LOVE</p>
           <h1 id="login-title">这封信，只为我们打开</h1>
           <p class="login-intro">
-            写下你的名字，再用恋人的名字作为专属暗号。
+            写下你们两个人的名字，不分谁先谁后。
           </p>
 
           <form class="login-form" id="login-form" novalidate>
@@ -54,20 +54,11 @@
               <input
                 id="lover-name"
                 name="lover-name"
-                type="password"
+                type="text"
                 autocomplete="off"
-                placeholder="这是我们的专属暗号"
+                placeholder="请输入恋人的名字"
                 required
               />
-              <button
-                class="reveal-button"
-                id="reveal-button"
-                type="button"
-                aria-label="显示恋人的名字"
-                aria-pressed="false"
-              >
-                看
-              </button>
             </div>
 
             <p class="login-error" id="login-error" role="alert" aria-live="polite"></p>
@@ -84,11 +75,64 @@
         </div>
       </section>
 
+      <section
+        class="memory-shell"
+        id="memory-shell"
+        aria-labelledby="memory-title"
+        hidden
+      >
+        <article class="memory-card">
+          <div class="memory-kicker">
+            <span>OUR FIRST PAGE</span>
+            <span aria-hidden="true">♥</span>
+            <span>艾宇 &amp; 高曼郡</span>
+          </div>
+
+          <div class="photo-frame">
+            <span class="photo-tape tape-left" aria-hidden="true"></span>
+            <span class="photo-tape tape-right" aria-hidden="true"></span>
+            <div class="photo-window">
+              <img
+                src="./photo.jpg"
+                alt="艾宇和高曼郡在树林旁的合照"
+                width="1024"
+                height="768"
+              />
+            </div>
+            <div class="photo-signature">
+              <span id="memory-greeting">欢迎回来</span>
+              <strong>艾宇 <i aria-hidden="true">♥</i> 高曼郡</strong>
+            </div>
+          </div>
+
+          <div class="memory-copy">
+            <span class="memory-number" aria-hidden="true">01</span>
+            <div>
+              <p class="eyebrow">A MOMENT WORTH KEEPING</p>
+              <h1 id="memory-title">欢迎来到我们的故事</h1>
+              <p>喜欢不是一阵风，是每一次并肩时，都想让时间慢一点。</p>
+            </div>
+          </div>
+
+          <button class="love-button memory-button" id="open-letter" type="button">
+            打开我们的情书 <span aria-hidden="true">❤</span>
+          </button>
+
+          <div class="memory-footer" aria-hidden="true">
+            <span>✦</span>
+            <span class="memory-line"></span>
+            <span>LOVE, ALWAYS</span>
+            <span class="memory-line"></span>
+            <span>✦</span>
+          </div>
+        </article>
+      </section>
+
       <section class="letter-shell" id="letter-shell" aria-live="polite" hidden>
         <header class="letter-header">
           <div>
             <p class="eyebrow">AI YU ♥ GAO MAN JUN</p>
-            <h1>给高曼郡</h1>
+            <h1>给<span id="letter-recipient">最爱的你</span></h1>
           </div>
           <div class="progress-count" id="progress-count">1 / 5</div>
         </header>
