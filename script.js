@@ -6,14 +6,85 @@ const questions = [
   "最后确认一次：你最爱的人是我，对不对？",
 ];
 
+const acceptedName = "艾宇";
+const acceptedLover = "高曼郡";
+
 let step = 0;
 let isChanging = false;
 
+const loginShell = document.getElementById("login-shell");
+const loginForm = document.getElementById("login-form");
+const yourNameInput = document.getElementById("your-name");
+const loverNameInput = document.getElementById("lover-name");
+const revealButton = document.getElementById("reveal-button");
+const loginError = document.getElementById("login-error");
+const letterShell = document.getElementById("letter-shell");
 const paper = document.getElementById("letter-paper");
 const content = document.getElementById("letter-content");
 const progressCount = document.getElementById("progress-count");
 const progressDots = document.getElementById("progress-dots");
 const footerCopy = document.getElementById("footer-copy");
+
+function normalizeName(value) {
+  return value.trim().replace(/\s+/g, "");
+}
+
+function showLoginError(message) {
+  loginError.textContent = message;
+  loginForm.classList.remove("has-error");
+  window.requestAnimationFrame(() => loginForm.classList.add("has-error"));
+}
+
+function enterLetter() {
+  loginError.textContent = "";
+  loginForm.classList.remove("has-error");
+  loginShell.classList.add("is-opening");
+
+  window.setTimeout(() => {
+    loginShell.hidden = true;
+    letterShell.hidden = false;
+    letterShell.classList.add("is-revealed");
+    renderQuestion();
+    document.getElementById("love-button").focus();
+  }, 420);
+}
+
+function verifyNames(event) {
+  event.preventDefault();
+
+  const name = normalizeName(yourNameInput.value);
+  const lover = normalizeName(loverNameInput.value);
+
+  yourNameInput.setAttribute("aria-invalid", String(name !== acceptedName));
+  loverNameInput.setAttribute("aria-invalid", String(lover !== acceptedLover));
+
+  if (!name || !lover) {
+    showLoginError("要把两个名字都写完整，信封才会打开哦。");
+    (!name ? yourNameInput : loverNameInput).focus();
+    return;
+  }
+
+  if (name !== acceptedName || lover !== acceptedLover) {
+    showLoginError("名字或专属暗号不对，再认真想想我们是谁。");
+    return;
+  }
+
+  yourNameInput.setAttribute("aria-invalid", "false");
+  loverNameInput.setAttribute("aria-invalid", "false");
+  enterLetter();
+}
+
+function toggleLoverName() {
+  const shouldReveal = loverNameInput.type === "password";
+  loverNameInput.type = shouldReveal ? "text" : "password";
+  revealButton.textContent = shouldReveal ? "藏" : "看";
+  revealButton.setAttribute("aria-pressed", String(shouldReveal));
+  revealButton.setAttribute(
+    "aria-label",
+    shouldReveal ? "隐藏恋人的名字" : "显示恋人的名字",
+  );
+  loverNameInput.focus();
+}
 
 function renderQuestion() {
   progressCount.textContent = `${step + 1} / ${questions.length}`;
@@ -98,4 +169,15 @@ function closeLetter() {
   window.setTimeout(() => window.close(), 160);
 }
 
-document.getElementById("love-button").addEventListener("click", confirmLove);
+loginForm.addEventListener("submit", verifyNames);
+revealButton.addEventListener("click", toggleLoverName);
+
+[yourNameInput, loverNameInput].forEach((input) => {
+  input.addEventListener("input", () => {
+    input.removeAttribute("aria-invalid");
+    loginError.textContent = "";
+    loginForm.classList.remove("has-error");
+  });
+});
+
+yourNameInput.focus();

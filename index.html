@@ -9,9 +9,9 @@
     <meta name="theme-color" content="#efd8d7" />
     <meta
       name="description"
-      content="一封需要连续回答五次“爱你”的小情书。"
+      content="艾宇写给高曼郡的一封专属互动情书。"
     />
-    <title>给最爱的你</title>
+    <title>艾宇 ♥ 高曼郡</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -20,11 +20,75 @@
       <div class="ambient-heart heart-two" aria-hidden="true">♥</div>
       <div class="ambient-heart heart-three" aria-hidden="true">♥</div>
 
-      <section class="letter-shell" aria-live="polite">
+      <section class="login-shell" id="login-shell" aria-labelledby="login-title">
+        <div class="login-card">
+          <div class="login-stamp" aria-hidden="true">
+            <span>艾</span>
+            <span class="stamp-heart">♥</span>
+            <span>高</span>
+          </div>
+
+          <p class="eyebrow login-eyebrow">A LETTER SEALED WITH LOVE</p>
+          <h1 id="login-title">这封信，只为我们打开</h1>
+          <p class="login-intro">
+            写下你的名字，再用恋人的名字作为专属暗号。
+          </p>
+
+          <form class="login-form" id="login-form" novalidate>
+            <label for="your-name">你的名字</label>
+            <div class="input-wrap">
+              <span class="input-mark" aria-hidden="true">你</span>
+              <input
+                id="your-name"
+                name="your-name"
+                type="text"
+                autocomplete="off"
+                placeholder="请输入你的名字"
+                required
+              />
+            </div>
+
+            <label for="lover-name">恋人的名字</label>
+            <div class="input-wrap">
+              <span class="input-mark" aria-hidden="true">爱</span>
+              <input
+                id="lover-name"
+                name="lover-name"
+                type="password"
+                autocomplete="off"
+                placeholder="这是我们的专属暗号"
+                required
+              />
+              <button
+                class="reveal-button"
+                id="reveal-button"
+                type="button"
+                aria-label="显示恋人的名字"
+                aria-pressed="false"
+              >
+                看
+              </button>
+            </div>
+
+            <p class="login-error" id="login-error" role="alert" aria-live="polite"></p>
+
+            <button class="love-button login-button" type="submit">
+              拆开这封信 <span aria-hidden="true">❤</span>
+            </button>
+          </form>
+
+          <p class="login-footnote">
+            <span aria-hidden="true">✦</span> 姓名相认，爱意通行
+            <span aria-hidden="true">✦</span>
+          </p>
+        </div>
+      </section>
+
+      <section class="letter-shell" id="letter-shell" aria-live="polite" hidden>
         <header class="letter-header">
           <div>
-            <p class="eyebrow">TO MY FAVORITE PERSON</p>
-            <h1>给最爱的你</h1>
+            <p class="eyebrow">AI YU ♥ GAO MAN JUN</p>
+            <h1>给高曼郡</h1>
           </div>
           <div class="progress-count" id="progress-count">1 / 5</div>
         </header>
