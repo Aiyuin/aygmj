@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#efd8d7" />
+    <meta
+      name="description"
+      content="一封需要连续回答五次“爱你”的小情书。"
+    />
+    <title>给最爱的你</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="love-app">
+      <div class="ambient-heart heart-one" aria-hidden="true">♥</div>
+      <div class="ambient-heart heart-two" aria-hidden="true">♥</div>
+      <div class="ambient-heart heart-three" aria-hidden="true">♥</div>
+
+      <section class="letter-shell" aria-live="polite">
+        <header class="letter-header">
+          <div>
+            <p class="eyebrow">TO MY FAVORITE PERSON</p>
+            <h1>给最爱的你</h1>
+          </div>
+          <div class="progress-count" id="progress-count">1 / 5</div>
+        </header>
+
+        <div class="letter-paper" id="letter-paper">
+          <div class="paper-fold" aria-hidden="true"></div>
+          <div id="letter-content">
+            <div class="seal" aria-hidden="true"><span>爱</span></div>
+            <p class="question-number">第 1 个小问题</p>
+            <h2>宝贝，你爱我吗？</h2>
+            <p class="question-note">答案只能有一个，我已经替你准备好啦。</p>
+            <button class="love-button" id="love-button" type="button">
+              当然爱你 <span aria-hidden="true">❤</span>
+            </button>
+          </div>
+        </div>
+
+        <footer class="letter-footer">
+          <div class="progress-dots" id="progress-dots" aria-hidden="true">
+            <span class="active"></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <p id="footer-copy">认真回答，不能反悔哦。</p>
+        </footer>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
